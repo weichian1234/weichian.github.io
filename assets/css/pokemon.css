@@ -1,8 +1,6 @@
 /* Pokémon-inspired theme for Academic Pages
    Aesthetic only — no official Nintendo assets. */
 
-@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Press+Start+2P&display=swap");
-
 :root {
   --poke-red: #e3350d;
   --poke-red-dark: #b52a0a;
@@ -11,19 +9,36 @@
   --poke-navy: #1d2b53;
   --poke-yellow: #ffcb05;
   --poke-blue: #3b4cca;
+  --poke-blue-visited: color-mix(in srgb, var(--poke-blue) 65%, #1d2b53);
   --poke-ink: #2a2a2a;
+  --poke-muted: #5c5c5c;
   --poke-border: #2a2a2a;
+  --poke-border-soft: #d9cdb4;
+  --poke-surface: #ffffff;
+  --poke-surface-soft: rgba(255, 255, 255, 0.78);
+  --poke-heading: var(--poke-navy);
+  --poke-on-accent: #1d2b53;
+  --poke-hero-spot: rgba(255, 203, 5, 0.35);
+  --poke-hero-ring: rgba(227, 53, 13, 0.15);
+  --poke-stripe-a: rgba(227, 53, 13, 0.05);
+  --poke-stripe-b: rgba(59, 76, 202, 0.04);
+  --poke-shadow: 4px 4px 0 rgba(0, 0, 0, 0.12);
+  --poke-shadow-strong: 6px 6px 0 rgba(0, 0, 0, 0.12);
+  --poke-radius-surface: 16px;
+  --poke-radius-card: 12px;
+  --poke-radius-control: 999px;
+  --poke-radius-table: 8px;
 
   --global-bg-color: var(--poke-cream) !important;
   --global-footer-bg-color: #e8dfc8 !important;
-  --global-border-color: #d9cdb4 !important;
+  --global-border-color: var(--poke-border-soft) !important;
   --global-link-color: var(--poke-blue) !important;
   --global-link-color-hover: var(--poke-red) !important;
-  --global-link-color-visited: #5a4fcf !important;
+  --global-link-color-visited: var(--poke-blue-visited) !important;
   --global-masthead-link-color: #fff !important;
   --global-masthead-link-color-hover: var(--poke-yellow) !important;
   --global-text-color: var(--poke-ink) !important;
-  --global-text-color-light: #5c5c5c !important;
+  --global-text-color-light: var(--poke-muted) !important;
   --global-code-background-color: #fff8ea !important;
 }
 
@@ -31,12 +46,26 @@ html[data-theme="dark"] {
   --poke-cream: #1a1f2e;
   --poke-cream-deep: #121722;
   --poke-ink: #f0ebe0;
-  --global-bg-color: #1a1f2e !important;
-  --global-footer-bg-color: #121722 !important;
-  --global-border-color: #2f3a52 !important;
-  --global-text-color: #f0ebe0 !important;
-  --global-text-color-light: #a8b0c0 !important;
-  --global-code-background-color: #121722 !important;
+  --poke-muted: #a8b0c0;
+  --poke-border: #3d4a66;
+  --poke-border-soft: #2f3a52;
+  --poke-surface: #243049;
+  --poke-surface-soft: rgba(36, 48, 73, 0.88);
+  --poke-heading: var(--poke-yellow);
+  --poke-blue-visited: color-mix(in srgb, #8b9cff 70%, #c5b8ff);
+  --poke-hero-spot: rgba(255, 203, 5, 0.16);
+  --poke-hero-ring: rgba(255, 203, 5, 0.12);
+  --poke-stripe-a: rgba(227, 53, 13, 0.07);
+  --poke-stripe-b: rgba(59, 76, 202, 0.06);
+  --poke-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  --poke-shadow-strong: 6px 6px 0 rgba(0, 0, 0, 0.35);
+
+  --global-bg-color: var(--poke-cream) !important;
+  --global-footer-bg-color: var(--poke-cream-deep) !important;
+  --global-border-color: var(--poke-border-soft) !important;
+  --global-text-color: var(--poke-ink) !important;
+  --global-text-color-light: var(--poke-muted) !important;
+  --global-code-background-color: var(--poke-cream-deep) !important;
   --global-masthead-link-color: #fff !important;
 }
 
@@ -45,13 +74,14 @@ body {
   font-family: "Nunito", "Segoe UI", sans-serif !important;
   background-color: var(--poke-cream) !important;
   background-image:
-    linear-gradient(135deg, rgba(227, 53, 13, 0.05) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(227, 53, 13, 0.05) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(59, 76, 202, 0.04) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(59, 76, 202, 0.04) 25%, transparent 25%);
+    linear-gradient(135deg, var(--poke-stripe-a) 25%, transparent 25%),
+    linear-gradient(225deg, var(--poke-stripe-a) 25%, transparent 25%),
+    linear-gradient(45deg, var(--poke-stripe-b) 25%, transparent 25%),
+    linear-gradient(315deg, var(--poke-stripe-b) 25%, transparent 25%);
   background-size: 48px 48px;
   background-position: 0 0, 0 24px, 24px -24px, -24px 0;
   color: var(--poke-ink);
+  text-wrap: pretty;
 }
 
 h1, h2, h3, h4, h5, h6,
@@ -61,17 +91,8 @@ h1, h2, h3, h4, h5, h6,
   font-family: "Nunito", sans-serif !important;
   font-weight: 800 !important;
   letter-spacing: 0.01em;
-  color: var(--poke-navy) !important;
-}
-
-html[data-theme="dark"] h1,
-html[data-theme="dark"] h2,
-html[data-theme="dark"] h3,
-html[data-theme="dark"] h4,
-html[data-theme="dark"] .page__title,
-html[data-theme="dark"] .archive__item-title,
-html[data-theme="dark"] .author__name {
-  color: var(--poke-yellow) !important;
+  color: var(--poke-heading) !important;
+  text-wrap: pretty;
 }
 
 /* Masthead = Poké Ball red bar */
@@ -81,7 +102,6 @@ html[data-theme="dark"] .author__name {
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
 }
 
-/* Theme defaults paint cream behind white nav text — keep them transparent */
 .masthead__menu-item,
 .greedy-nav {
   background: transparent !important;
@@ -122,35 +142,31 @@ html[data-theme="dark"] .author__name {
 
 .author__avatar img {
   border: 4px solid var(--poke-border) !important;
-  border-radius: 12px !important;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
-  background: #fff;
+  border-radius: var(--poke-radius-card) !important;
+  box-shadow: var(--poke-shadow);
+  background: var(--poke-surface);
   max-width: 100%;
   box-sizing: border-box;
 }
 
 .author__content {
-  background: #fff;
+  background: var(--poke-surface);
   border: 3px solid var(--poke-border);
-  border-radius: 12px;
+  border-radius: var(--poke-radius-card);
   padding: 0.85rem 1rem;
   margin-top: 0.75rem;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: var(--poke-shadow);
   box-sizing: border-box;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 
-html[data-theme="dark"] .author__content {
-  background: #243049;
-}
-
 .author__urls-wrapper button,
 .author__urls-wrapper .btn {
   background: var(--poke-yellow) !important;
-  color: var(--poke-navy) !important;
+  color: var(--poke-on-accent) !important;
   border: 3px solid var(--poke-border) !important;
-  border-radius: 999px !important;
+  border-radius: var(--poke-radius-control) !important;
   font-weight: 800 !important;
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.15);
 }
@@ -163,19 +179,14 @@ html[data-theme="dark"] .author__content {
   max-width: 100%;
 }
 
-/* Main content panel */
+/* Main content: one shared surface */
 .page,
 .archive {
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--poke-surface-soft);
   border: 3px solid var(--poke-border);
-  border-radius: 16px;
+  border-radius: var(--poke-radius-surface);
   padding: 1.25rem 1.5rem 2rem;
-  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.12);
-}
-
-html[data-theme="dark"] .page,
-html[data-theme="dark"] .archive {
-  background: rgba(36, 48, 73, 0.85);
+  box-shadow: var(--poke-shadow-strong);
 }
 
 .page__content p,
@@ -183,16 +194,17 @@ html[data-theme="dark"] .archive {
   line-height: 1.75;
 }
 
-/* Homepage hero */
+/* Homepage hero — accent panel, not a second heavy card */
 .pokedex-hero {
-  margin: 0 0 1.5rem;
-  padding: 1.25rem 1.35rem 1.4rem;
+  margin: 0 0 1.75rem;
+  padding: 1.35rem 1.4rem 1.5rem;
   background:
-    radial-gradient(circle at 90% 20%, rgba(255, 203, 5, 0.35), transparent 45%),
-    linear-gradient(135deg, #fff 0%, var(--poke-cream-deep) 100%);
-  border: 3px solid var(--poke-border);
-  border-radius: 16px;
-  box-shadow: 5px 5px 0 rgba(227, 53, 13, 0.25);
+    radial-gradient(circle at 90% 20%, var(--poke-hero-spot), transparent 45%),
+    linear-gradient(135deg, var(--poke-surface) 0%, var(--poke-cream-deep) 100%);
+  border: none;
+  border-bottom: 4px solid var(--poke-yellow);
+  border-radius: var(--poke-radius-card);
+  box-shadow: none;
   position: relative;
   overflow: hidden;
 }
@@ -204,7 +216,7 @@ html[data-theme="dark"] .archive {
   bottom: -30px;
   width: 120px;
   height: 120px;
-  border: 10px solid rgba(227, 53, 13, 0.15);
+  border: 10px solid var(--poke-hero-ring);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -213,16 +225,18 @@ html[data-theme="dark"] .archive {
   font-family: "Press Start 2P", monospace;
   font-size: 0.55rem;
   color: var(--poke-red);
-  margin: 0 0 0.75rem !important;
+  margin: 0 0 0.85rem !important;
   letter-spacing: 0.04em;
 }
 
 .pokedex-title {
-  font-family: "Press Start 2P", monospace !important;
-  font-size: clamp(0.85rem, 2.5vw, 1.15rem) !important;
-  line-height: 1.55 !important;
-  margin: 0 0 0.85rem !important;
-  color: var(--poke-navy) !important;
+  font-family: "Nunito", sans-serif !important;
+  font-size: clamp(2rem, 4.2vw, 2.75rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  margin: 0 0 0.75rem !important;
+  color: var(--poke-heading) !important;
+  letter-spacing: -0.02em;
 }
 
 .pokedex-tagline {
@@ -231,12 +245,13 @@ html[data-theme="dark"] .archive {
   font-weight: 700;
   color: var(--poke-ink);
   max-width: 36em;
+  line-height: 1.55;
 }
 
 .pokedex-section-lead {
   margin-top: 0;
   font-weight: 700;
-  color: var(--poke-text-color-light, #5c5c5c);
+  color: var(--poke-muted);
 }
 
 /* Type badges */
@@ -251,7 +266,7 @@ html[data-theme="dark"] .archive {
 .page__taxonomy-item {
   display: inline-block;
   padding: 0.28rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--poke-radius-control);
   border: 2px solid var(--poke-border);
   font-size: 0.8rem;
   font-weight: 800;
@@ -269,25 +284,25 @@ html[data-theme="dark"] .archive {
 .type-steel { background: #b8b8d0; color: #212121; }
 .type-dark { background: #705848; color: #fff; }
 
-/* Archive cards */
+/* Archive rows: dividers instead of nested cards */
 .list__item {
-  margin: 0 0 1rem;
-  padding: 0.85rem 1rem;
-  background: #fff;
-  border: 3px solid var(--poke-border);
-  border-radius: 12px;
-  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  margin: 0;
+  padding: 1rem 0.15rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--poke-border-soft);
+  border-radius: 0;
+  box-shadow: none;
+  transition: background-color 0.18s ease, padding-left 0.18s ease;
+}
+
+.list__item:last-child {
+  border-bottom: none;
 }
 
 .list__item:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 rgba(227, 53, 13, 0.25);
-}
-
-html[data-theme="dark"] .list__item,
-html[data-theme="dark"] .pokedex-hero {
-  background: #243049;
+  background: color-mix(in srgb, var(--poke-yellow) 18%, transparent);
+  padding-left: 0.5rem;
 }
 
 .archive__item-title {
@@ -316,18 +331,18 @@ html[data-theme="dark"] .pokedex-hero {
 
 .page__content table {
   border: 3px solid var(--poke-border);
-  border-radius: 8px;
+  border-radius: var(--poke-radius-table);
   overflow: hidden;
 }
 
 .page__content th {
   background: var(--poke-yellow) !important;
-  color: var(--poke-navy) !important;
+  color: var(--poke-on-accent) !important;
 }
 
 .page__content pre,
 .page__content code {
-  border-radius: 8px;
+  border-radius: var(--poke-radius-table);
 }
 
 .page__content pre {
@@ -341,7 +356,7 @@ html[data-theme="dark"] .pokedex-hero {
 }
 
 html[data-theme="dark"] .page__footer {
-  background: #121722 !important;
+  background: var(--poke-cream-deep) !important;
 }
 
 .page__footer-follow,
@@ -356,14 +371,22 @@ html[data-theme="dark"] .page__footer {
 }
 
 .pokedex-hero,
-.author__content,
-.list__item {
+.author__content {
   animation: poke-pop 0.45s ease both;
 }
 
-.list__item:nth-child(2) { animation-delay: 0.05s; }
-.list__item:nth-child(3) { animation-delay: 0.1s; }
-.list__item:nth-child(4) { animation-delay: 0.15s; }
+@media (prefers-reduced-motion: reduce) {
+  .pokedex-hero,
+  .author__content,
+  .list__item {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .list__item:hover {
+    padding-left: 0.15rem;
+  }
+}
 
 @media (max-width: 768px) {
   .masthead__menu-item--lg a {
@@ -377,6 +400,6 @@ html[data-theme="dark"] .page__footer {
   }
 
   .pokedex-title {
-    font-size: 0.78rem !important;
+    font-size: clamp(1.65rem, 8vw, 2.1rem) !important;
   }
 }
