@@ -133,11 +133,15 @@ h1, h2, h3, h4, h5, h6,
   background: #fff !important;
 }
 
-/* Sidebar as Trainer Card */
-.sidebar {
+/* Sidebar as Trainer Card — scroll with page (not fixed/sticky) */
+.sidebar,
+.sidebar.sticky {
   padding-top: 0.5rem;
   box-sizing: border-box;
   overflow-x: hidden;
+  position: static !important;
+  height: auto !important;
+  overflow-y: visible !important;
 }
 
 .author__avatar img {
