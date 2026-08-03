@@ -13,7 +13,7 @@ title                    : "Wei-Chian's Lab"
 title_separator          : "-"
 name                     : &name "Wei-Chian Kew"
 description              : &description "AIoT / Cloud AI / Agent 技術筆記與分享 — Wei-Chian Kew"
-url                      : https://mrstone2000.github.io
+url                      : https://MrStone2000.github.io
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "MrStone2000/MrStone2000.github.io"
 
